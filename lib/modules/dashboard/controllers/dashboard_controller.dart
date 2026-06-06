@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 
 import '../../../core/constants/app_constants.dart';
 import '../../../data/models/job_model.dart';
 import '../../../data/repositories/job_repository.dart';
 
-/// Dashboard controller — the single source of truth for all job-listing state.
+/// Dashboard controller — single source of truth for all job-listing state.
 ///
 /// Every field is reactive; the UI rebuilds only the widgets that observe
 /// a changed [Rx] variable, never the entire subtree.
@@ -15,7 +14,6 @@ class DashboardController extends GetxController {
       : _jobRepository = jobRepository;
 
   final JobRepository _jobRepository;
-  final GetStorage _storage = GetStorage();
 
   // ── Reactive State ──────────────────────────────────────────────────────────
 
@@ -26,6 +24,8 @@ class DashboardController extends GetxController {
 
   final RxList<JobModel> jobs = <JobModel>[].obs;
   final RxList<JobModel> filteredJobs = <JobModel>[].obs;
+
+  /// In-memory bookmark slugs — toggled by the heart button on each card.
   final RxSet<String> bookmarks = <String>{}.obs;
 
   // ── Lifecycle ────────────────────────────────────────────────────────────────
@@ -33,10 +33,9 @@ class DashboardController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    _loadBookmarks();
 
     // Debounced reactive search — triggers [_applyFilter] 350 ms after
-    // the user stops typing, without any manual TextEditingController fuss.
+    // the user stops typing.
     debounce(
       searchQuery,
       (_) => _applyFilter(),
@@ -66,8 +65,7 @@ class DashboardController extends GetxController {
     }
   }
 
-  /// Called by [RefreshIndicator] — silently reloads without the full
-  /// loading-state treatment so the list stays visible during refresh.
+  /// Called by [RefreshIndicator] — silently reloads without shimmer.
   Future<void> refreshJobs() async {
     hasError.value = false;
     try {
@@ -86,7 +84,6 @@ class DashboardController extends GetxController {
   }
 
   /// Public method as required by spec — delegates to [onSearchChanged].
-  /// Call this to programmatically trigger a filter pass with a new query.
   void filterJobs(String query) => onSearchChanged(query);
 
   /// Clears the active search query.
@@ -95,13 +92,13 @@ class DashboardController extends GetxController {
     _applyFilter();
   }
 
-  /// Toggles bookmark state for the given job [slug] and persists to storage.
+  /// Toggles in-memory bookmark state for the given job [slug].
   void toggleBookmark(String slug) {
     if (bookmarks.contains(slug)) {
       bookmarks.remove(slug);
       Get.snackbar(
-        'Bookmark Removed',
-        'Job removed from your saved list.',
+        'Removed',
+        'Job removed from saved list.',
         snackPosition: SnackPosition.BOTTOM,
         duration: const Duration(seconds: 2),
         margin: const EdgeInsets.all(AppConstants.spacing16),
@@ -110,15 +107,16 @@ class DashboardController extends GetxController {
     } else {
       bookmarks.add(slug);
       Get.snackbar(
-        'Bookmark Saved',
-        'Job added to your saved list.',
+        'Saved',
+        'Job added to saved list.',
         snackPosition: SnackPosition.BOTTOM,
         duration: const Duration(seconds: 2),
         margin: const EdgeInsets.all(AppConstants.spacing16),
         borderRadius: AppConstants.radiusLarge,
       );
     }
-    _persistBookmarks();
+    // Re-sort immediately so bookmarked jobs float to the top
+    _applyFilter();
   }
 
   /// Convenience predicate used by the card widget.
@@ -131,27 +129,23 @@ class DashboardController extends GetxController {
 
   void _applyFilter() {
     final q = searchQuery.value;
-    if (q.isEmpty) {
-      filteredJobs.assignAll(jobs);
-      return;
-    }
-    filteredJobs.assignAll(
-      jobs.where((job) {
-        return job.title.toLowerCase().contains(q) ||
-            job.companyName.toLowerCase().contains(q) ||
-            job.location.toLowerCase().contains(q);
-      }).toList(),
-    );
-  }
 
-  void _loadBookmarks() {
-    final stored = _storage.read<List<dynamic>>(AppConstants.bookmarksKey);
-    if (stored != null) {
-      bookmarks.addAll(stored.cast<String>());
-    }
-  }
+    // Step 1 — filter by search query
+    final filtered = q.isEmpty
+        ? List<JobModel>.from(jobs)
+        : jobs.where((job) {
+            return job.title.toLowerCase().contains(q) ||
+                job.companyName.toLowerCase().contains(q) ||
+                job.location.toLowerCase().contains(q);
+          }).toList();
 
-  void _persistBookmarks() {
-    _storage.write(AppConstants.bookmarksKey, bookmarks.toList());
+    // Step 2 — sort so bookmarked jobs always appear first
+    filtered.sort((a, b) {
+      final aBookmarked = bookmarks.contains(a.slug) ? 0 : 1;
+      final bBookmarked = bookmarks.contains(b.slug) ? 0 : 1;
+      return aBookmarked.compareTo(bBookmarked);
+    });
+
+    filteredJobs.assignAll(filtered);
   }
 }
