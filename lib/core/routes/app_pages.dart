@@ -1,7 +1,5 @@
 import 'package:get/get.dart';
 
-import '../../modules/bookmarks/bindings/bookmarks_binding.dart';
-import '../../modules/bookmarks/views/bookmarks_view.dart';
 import '../../modules/dashboard/bindings/dashboard_binding.dart';
 import '../../modules/dashboard/views/dashboard_view.dart';
 import '../../modules/job_detail/bindings/job_detail_binding.dart';
@@ -23,12 +21,6 @@ abstract class AppPages {
       name: AppRoutes.jobDetail,
       page: () => const JobDetailView(),
       binding: JobDetailBinding(),
-      transition: Transition.cupertino,
-    ),
-    GetPage(
-      name: AppRoutes.bookmarks,
-      page: () => const BookmarksView(),
-      binding: BookmarksBinding(),
       transition: Transition.cupertino,
     ),
   ];

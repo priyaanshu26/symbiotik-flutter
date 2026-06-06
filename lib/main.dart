@@ -8,16 +8,16 @@ import 'core/theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const JobSphereApp());
+  runApp(const HireHubApp());
 }
 
-class JobSphereApp extends StatelessWidget {
-  const JobSphereApp({super.key});
+class HireHubApp extends StatelessWidget {
+  const HireHubApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: 'JobSphere',
+      title: 'HireHub',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,

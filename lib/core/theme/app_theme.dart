@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// Central Material 3 theme definition for JobSphere.
+/// Central Material 3 theme definition for HireHub.
 abstract class AppTheme {
   AppTheme._();
 

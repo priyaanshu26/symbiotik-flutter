@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_constants.dart';
-import '../../../core/routes/app_routes.dart';
 import '../../../shared/widgets/empty_view.dart';
 import '../../../shared/widgets/error_view.dart';
 import '../../../shared/widgets/loading_view.dart';
@@ -33,7 +32,7 @@ class DashboardView extends GetView<DashboardController> {
               text: TextSpan(
                 children: [
                   TextSpan(
-                    text: 'Job',
+                    text: 'Hire',
                     style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.w900,
@@ -42,7 +41,7 @@ class DashboardView extends GetView<DashboardController> {
                     ),
                   ),
                   TextSpan(
-                    text: 'Sphere',
+                    text: 'Hub',
                     style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.w900,
@@ -53,45 +52,6 @@ class DashboardView extends GetView<DashboardController> {
                 ],
               ),
             ),
-            actions: [
-              Obx(() {
-                final bookmarkCount = controller.bookmarks.length;
-                return Stack(
-                  alignment: Alignment.topRight,
-                  children: [
-                    IconButton(
-                      icon: const Icon(Icons.favorite_rounded),
-                      tooltip: 'Saved Jobs',
-                      onPressed: () => Get.toNamed(AppRoutes.bookmarks),
-                    ),
-                    if (bookmarkCount > 0)
-                      Positioned(
-                        top: 6,
-                        right: 6,
-                        child: Container(
-                          width: 16,
-                          height: 16,
-                          decoration: BoxDecoration(
-                            color: colorScheme.error,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Center(
-                            child: Text(
-                              bookmarkCount > 9 ? '9+' : '$bookmarkCount',
-                              style: const TextStyle(
-                                fontSize: 9,
-                                color: Colors.white,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
-                );
-              }),
-              const SizedBox(width: AppConstants.spacing8),
-            ],
           ),
         ],
         body: Column(

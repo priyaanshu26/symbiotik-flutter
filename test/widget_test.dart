@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get/get.dart';
 
-import 'package:jobsphere/main.dart';
+import 'package:hirehub/main.dart';
 
 void main() {
-  testWidgets('JobSphere app smoke test', (WidgetTester tester) async {
-    await tester.pumpWidget(const JobSphereApp());
-    expect(find.byType(MaterialApp), findsOneWidget);
+  testWidgets('HireHub app smoke test', (WidgetTester tester) async {
+    await tester.runAsync(() async {
+      await tester.pumpWidget(const HireHubApp());
+      expect(find.byType(MaterialApp), findsOneWidget);
+    });
+    Get.reset();
   });
 }
