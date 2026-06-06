@@ -1,4 +1,4 @@
-package com.hirehub.hirehub
+package com.jobsphere.app
 
 import io.flutter.embedding.android.FlutterActivity
 
