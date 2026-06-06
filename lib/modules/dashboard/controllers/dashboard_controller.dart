@@ -85,6 +85,10 @@ class DashboardController extends GetxController {
     searchQuery.value = query.trim().toLowerCase();
   }
 
+  /// Public method as required by spec — delegates to [onSearchChanged].
+  /// Call this to programmatically trigger a filter pass with a new query.
+  void filterJobs(String query) => onSearchChanged(query);
+
   /// Clears the active search query.
   void clearSearch() {
     searchQuery.value = '';
