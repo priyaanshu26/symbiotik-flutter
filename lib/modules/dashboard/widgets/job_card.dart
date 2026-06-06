@@ -34,7 +34,10 @@ class JobCard extends StatelessWidget {
           onTap: () => Get.toNamed(AppRoutes.jobDetail, arguments: job),
           child: Card(
             child: Padding(
-              padding: const EdgeInsets.all(AppConstants.spacing16),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppConstants.spacing20,
+                vertical: AppConstants.spacing20,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -56,18 +59,18 @@ class JobCard extends StatelessWidget {
                           children: [
                             Text(
                               job.title,
-                              style: textTheme.titleSmall?.copyWith(
+                              style: textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.w700,
                                 color: colorScheme.onSurface,
-                                height: 1.3,
+                                height: 1.35,
                               ),
-                              maxLines: 1,
+                              maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                             ),
                             const SizedBox(height: AppConstants.spacing4),
                             Text(
                               job.companyName,
-                              style: textTheme.bodySmall?.copyWith(
+                              style: textTheme.bodyMedium?.copyWith(
                                 color: colorScheme.primary,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -161,8 +164,8 @@ class _CompanyAvatar extends StatelessWidget {
         ? companyName.substring(0, companyName.length.clamp(0, 2)).toUpperCase()
         : '?';
     return Container(
-      width: 48,
-      height: 48,
+      width: 56,
+      height: 56,
       decoration: BoxDecoration(
         color: colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(AppConstants.radiusMedium),
@@ -173,7 +176,7 @@ class _CompanyAvatar extends StatelessWidget {
         style: TextStyle(
           color: colorScheme.onPrimaryContainer,
           fontWeight: FontWeight.w800,
-          fontSize: 16,
+          fontSize: 18,
         ),
       ),
     );
