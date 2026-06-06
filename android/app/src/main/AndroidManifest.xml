@@ -1,6 +1,23 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Internet permission required for Dio HTTP calls -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- url_launcher: declare which URL schemes this app can open (Android 11+) -->
+    <!-- <queries> MUST be a direct child of <manifest>, NOT inside <application> -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="http" />
+        </intent>
+    </queries>
+
     <application
-        android:label="hirehub"
+        android:label="JobSphere"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
@@ -24,18 +41,5 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
-
-        <!-- url_launcher queries for Android 11+ -->
-        <queries>
-            <intent>
-                <action android:name="android.intent.action.VIEW" />
-                <data android:scheme="https" />
-            </intent>
-            <intent>
-                <action android:name="android.intent.action.VIEW" />
-                <data android:scheme="http" />
-            </intent>
-        </queries>
     </application>
-    <uses-permission android:name="android.permission.INTERNET"/>
 </manifest>

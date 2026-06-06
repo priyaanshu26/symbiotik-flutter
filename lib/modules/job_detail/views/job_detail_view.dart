@@ -25,38 +25,23 @@ class JobDetailView extends GetView<JobDetailController> {
 
         return CustomScrollView(
           slivers: [
-            // ── Collapsible App Bar ─────────────────────────────────────
+            // ── App Bar ────────────────────────────────────────────────
             SliverAppBar(
-              expandedHeight: 200,
               pinned: true,
-              stretch: true,
-              flexibleSpace: FlexibleSpaceBar(
-                titlePadding: const EdgeInsets.fromLTRB(
-                  AppConstants.spacing16,
-                  0,
-                  AppConstants.spacing16,
-                  AppConstants.spacing16,
+              expandedHeight: 0,
+              // Show company name — always short, never overflows
+              title: Text(
+                job.companyName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
                 ),
-                title: Text(
-                  job.title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: Colors.white,
-                    shadows: const [
-                      Shadow(blurRadius: 8, color: Colors.black54),
-                    ],
-                  ),
-                ),
-                background: _AppBarGradient(
-                  colorScheme: colorScheme,
-                  companyName: job.companyName,
-                ),
-                stretchModes: const [
-                  StretchMode.zoomBackground,
-                  StretchMode.fadeTitle,
-                ],
+              ),
+              leading: IconButton(
+                icon: const Icon(Icons.arrow_back_ios_new_rounded),
+                onPressed: Get.back,
+                tooltip: 'Back',
               ),
             ),
 
@@ -72,6 +57,16 @@ class JobDetailView extends GetView<JobDetailController> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // Full job title — given full width here, wraps freely
+                    Text(
+                      job.title,
+                      style: textTheme.headlineSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        height: 1.25,
+                      ),
+                    ),
+                    const SizedBox(height: AppConstants.spacing16),
+
                     // Company + Location Row
                     _InfoRow(
                       colorScheme: colorScheme,
@@ -124,45 +119,6 @@ class JobDetailView extends GetView<JobDetailController> {
 
 // ── Private Widgets ───────────────────────────────────────────────────────────
 
-class _AppBarGradient extends StatelessWidget {
-  const _AppBarGradient({
-    required this.colorScheme,
-    required this.companyName,
-  });
-
-  final ColorScheme colorScheme;
-  final String companyName;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            colorScheme.primary,
-            colorScheme.tertiary,
-          ],
-        ),
-      ),
-      child: Align(
-        alignment: Alignment.center,
-        child: Text(
-          companyName.isNotEmpty
-              ? companyName.substring(0, companyName.length.clamp(0, 2)).toUpperCase()
-              : '?',
-          style: TextStyle(
-            fontSize: 72,
-            fontWeight: FontWeight.w900,
-            color: Colors.white.withValues(alpha: 0.15),
-            height: 1,
-          ),
-        ),
-      ),
-    );
-  }
-}
 
 class _InfoRow extends StatelessWidget {
   const _InfoRow({

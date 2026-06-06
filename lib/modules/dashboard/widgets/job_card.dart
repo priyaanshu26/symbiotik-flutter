@@ -61,7 +61,7 @@ class JobCard extends StatelessWidget {
                                 color: colorScheme.onSurface,
                                 height: 1.3,
                               ),
-                              maxLines: 2,
+                              maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
                             const SizedBox(height: AppConstants.spacing4),

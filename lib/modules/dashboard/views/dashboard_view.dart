@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_constants.dart';
+import '../../../core/routes/app_routes.dart';
 import '../../../shared/widgets/empty_view.dart';
 import '../../../shared/widgets/error_view.dart';
 import '../../../shared/widgets/loading_view.dart';
@@ -32,7 +33,7 @@ class DashboardView extends GetView<DashboardController> {
               text: TextSpan(
                 children: [
                   TextSpan(
-                    text: 'Hire',
+                    text: 'Job',
                     style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.w900,
@@ -41,7 +42,7 @@ class DashboardView extends GetView<DashboardController> {
                     ),
                   ),
                   TextSpan(
-                    text: 'Hub',
+                    text: 'Sphere',
                     style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.w900,
@@ -61,7 +62,7 @@ class DashboardView extends GetView<DashboardController> {
                     IconButton(
                       icon: const Icon(Icons.favorite_rounded),
                       tooltip: 'Saved Jobs',
-                      onPressed: () {},
+                      onPressed: () => Get.toNamed(AppRoutes.bookmarks),
                     ),
                     if (bookmarkCount > 0)
                       Positioned(

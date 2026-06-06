@@ -1,5 +1,5 @@
-name: hirehub
-description: HireHub — A production-ready Flutter job board application.
+name: jobsphere
+description: JobSphere — A production-ready Flutter job board application.
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -16,17 +16,11 @@ dependencies:
   # HTTP Client
   dio: ^5.4.3+1
 
-  # Local Storage
-  get_storage: ^2.1.1
-
   # HTML Rendering
   flutter_html: ^3.0.0-beta.2
 
   # URL Launcher
   url_launcher: ^6.2.6
-
-  # Shimmer Loading Effect
-  shimmer: ^3.0.0
 
   # Google Fonts
   google_fonts: ^6.2.1
